@@ -1,0 +1,125 @@
+[gd_scene load_steps=16 format=3 uid="uid://b0p1ayer0city0"]
+
+[ext_resource type="Script" path="res://Scripts/Player.gd" id="1"]
+[ext_resource type="Material" path="res://Materials/player.tres" id="2"]
+[ext_resource type="Script" path="res://Scripts/CharacterAnimator.gd" id="3"]
+[ext_resource type="Material" path="res://Materials/skin.tres" id="4"]
+[ext_resource type="Material" path="res://Materials/pants.tres" id="5"]
+[ext_resource type="Material" path="res://Materials/window.tres" id="6"]
+
+[sub_resource type="CapsuleShape3D" id="CapShape"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="CamShape"]
+radius = 0.3
+
+[sub_resource type="SphereShape3D" id="InteractShape"]
+radius = 3.5
+
+[sub_resource type="BoxMesh" id="PelvisMesh"]
+size = Vector3(0.34, 0.24, 0.22)
+
+[sub_resource type="BoxMesh" id="TorsoMesh"]
+size = Vector3(0.42, 0.52, 0.26)
+
+[sub_resource type="BoxMesh" id="HeadMesh"]
+size = Vector3(0.26, 0.26, 0.26)
+
+[sub_resource type="BoxMesh" id="FaceMesh"]
+size = Vector3(0.14, 0.08, 0.05)
+
+[sub_resource type="CapsuleMesh" id="ArmMesh"]
+radius = 0.08
+height = 0.5
+
+[sub_resource type="CapsuleMesh" id="LegMesh"]
+radius = 0.11
+height = 0.9
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapShape")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="Hips" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Pelvis" type="MeshInstance3D" parent="Model/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("PelvisMesh")
+material_override = ExtResource("5")
+
+[node name="Torso" type="MeshInstance3D" parent="Model/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("TorsoMesh")
+material_override = ExtResource("2")
+
+[node name="Head" type="MeshInstance3D" parent="Model/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("HeadMesh")
+material_override = ExtResource("4")
+
+[node name="Face" type="MeshInstance3D" parent="Model/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -0.14)
+mesh = SubResource("FaceMesh")
+material_override = ExtResource("6")
+
+[node name="ShoulderL" type="Node3D" parent="Model/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.5, 0)
+
+[node name="ArmL" type="MeshInstance3D" parent="Model/Hips/ShoulderL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+mesh = SubResource("ArmMesh")
+material_override = ExtResource("2")
+
+[node name="ShoulderR" type="Node3D" parent="Model/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.5, 0)
+
+[node name="ArmR" type="MeshInstance3D" parent="Model/Hips/ShoulderR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+mesh = SubResource("ArmMesh")
+material_override = ExtResource("2")
+
+[node name="HipL" type="Node3D" parent="Model/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0, 0)
+
+[node name="LegL" type="MeshInstance3D" parent="Model/Hips/HipL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("LegMesh")
+material_override = ExtResource("5")
+
+[node name="HipR" type="Node3D" parent="Model/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0, 0)
+
+[node name="LegR" type="MeshInstance3D" parent="Model/Hips/HipR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("LegMesh")
+material_override = ExtResource("5")
+
+[node name="InteractArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape3D" parent="InteractArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("InteractShape")
+
+[node name="CameraRig" type="Node3D" parent="."]
+top_level = true
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig"]
+spring_length = 5.0
+margin = 0.2
+shape = SubResource("CamShape")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D"]
+current = true
+
+[connection signal="body_entered" from="InteractArea" to="." method="_on_interact_area_body_entered"]
+[connection signal="body_exited" from="InteractArea" to="." method="_on_interact_area_body_exited"]

@@ -1,0 +1,71 @@
+[gd_scene load_steps=14 format=3 uid="uid://a0main0city0game0"]
+
+[ext_resource type="Script" path="res://Scripts/WorldBuilder.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/Vehicle.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://UI/TouchControls.tscn" id="4"]
+[ext_resource type="Material" path="res://Materials/ground.tres" id="5"]
+[ext_resource type="PackedScene" path="res://UI/Minimap.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://UI/HUD.tscn" id="7"]
+[ext_resource type="Script" path="res://Scripts/TrafficSystem.gd" id="8"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.35, 0.55, 0.85, 1)
+sky_horizon_color = Color(0.72, 0.82, 0.92, 1)
+ground_bottom_color = Color(0.55, 0.6, 0.62, 1)
+ground_horizon_color = Color(0.72, 0.82, 0.92, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_energy = 1.0
+fog_enabled = false
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+size = Vector3(260, 1, 220)
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(260, 1, 220)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766, 0, 0.643, 0.4925, 0.643, -0.5868, -0.4134, 0.766, 0.4925, 0, 30, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("GroundMesh")
+material_override = ExtResource("5")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("GroundShape")
+
+[node name="World" type="Node3D" parent="."]
+script = ExtResource("1")
+
+[node name="HUD" parent="." instance=ExtResource("7")]
+
+[node name="Player" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Vehicle" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+
+[node name="Traffic" type="Node3D" parent="."]
+script = ExtResource("8")
+
+[node name="TouchControls" parent="." instance=ExtResource("4")]
+
+[node name="Minimap" parent="." instance=ExtResource("6")]

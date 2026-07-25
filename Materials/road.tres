@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Road"
+albedo_color = Color(0.14, 0.14, 0.16, 1)
+roughness = 0.9
+metallic_specular = 0.2
